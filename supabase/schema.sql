@@ -19,6 +19,13 @@ create policy "Public read" on public.scores for select to anon, authenticated u
 
 revoke insert, update, delete, truncate on public.scores from anon, authenticated;
 
+-- Explicit table privileges. Newer Supabase projects do not auto-grant these on new
+-- tables, which makes every query fail with "permission denied for table scores" (42501).
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.scores to anon, authenticated;                          -- browsers: read only
+grant select, insert, update, delete on public.scores to service_role;         -- API (secret key)
+grant usage, select on sequence public.scores_id_seq to service_role;          -- identity column
+
 -- Realtime: broadcast changes so leaderboards update without refresh.
 do $$
 begin
