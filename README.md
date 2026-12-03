@@ -1,0 +1,2 @@
+# Office Crush Cup
+Static mobile-friendly game. Open index.html locally, or extract this ZIP into a Git repository and import into Vercel with Framework Preset Other, no build command and repository root as output. No dependencies or backend. Scores are stored in localStorage per browser and origin; no shared leaderboard. Re-entering the same company updates its score. Ties share rank. Keep it private and avoid individual employee details.
